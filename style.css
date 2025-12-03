@@ -1,0 +1,751 @@
+:root {
+  --telkom-blue: #0033A0;
+  --telkom-orange: #FF6A00;
+  --telkom-blue-light: #0066CC;
+  --telkom-orange-light: #FF8C42;
+  --telkom-green: #00B140;
+  --telkom-yellow: #FFD700;
+  --telkom-dark: #001A5E;
+  --light: #f8f9fa;
+  --gray: #6c757d;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 12px rgba(0, 51, 160, 0.15);
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%);
+  min-height: 100vh;
+  padding: 20px;
+  background-image: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="60" fill="%23f8f9fa"/><path d="M30 0L0 30h60z" fill="%230033A0" fill-opacity="0.05"/><path d="M60 30L30 60V0z" fill="%23FF6A00" fill-opacity="0.05"/></svg>');
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header dengan tema Telkom University */
+.telkom-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 25px;
+  background: linear-gradient(135deg, var(--telkom-blue) 0%, var(--telkom-dark) 100%);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.telkom-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--telkom-orange) 0%, var(--telkom-yellow) 50%, var(--telkom-orange) 100%);
+}
+
+.telkom-header::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: var(--border-radius);
+  background: transparent;
+  box-shadow: inset 0 0 20px rgba(255, 106, 0, 0.3), inset 0 0 40px rgba(255, 106, 0, 0.1);
+  opacity: 0;
+  animation: headerGlow 4s infinite;
+  pointer-events: none;
+}
+
+@keyframes headerGlow {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.header-section {
+  flex: 1;
+  min-width: 200px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 10px 15px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.telkom-logo {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  margin-right: 10px;
+}
+
+.logo-text h1 {
+  color: var(--telkom-blue);
+  font-size: 1.5rem;
+  margin-bottom: 2px;
+  text-shadow: none;
+}
+
+.logo-text .subtitle {
+  color: var(--telkom-blue);
+  font-size: 0.85rem;
+  margin: 0 0 0 10px;
+  font-weight: 700;
+}
+
+.header-center {
+  text-align: center;
+}
+
+.student-info {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 12px 20px;
+  border-radius: var(--border-radius);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: inline-block;
+}
+
+.student-info h3 {
+  color: var(--telkom-yellow);
+  margin-bottom: 5px;
+  font-size: 1.1rem;
+}
+
+.student-info p {
+  color: white;
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin: 2px 0;
+}
+
+.header-right {
+  text-align: right;
+}
+
+.code-snippet {
+  background-color: rgba(0, 0, 0, 0.3);
+  color: var(--telkom-yellow);
+  padding: 10px 15px;
+  border-radius: var(--border-radius);
+  font-family: 'Courier New', monospace;
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.code-snippet i {
+  margin-right: 8px;
+}
+
+.code-snippet span {
+  display: block;
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+
+.tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.task-card {
+  background-color: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+  transition: var(--transition);
+  border-top: 4px solid var(--telkom-blue);
+  position: relative;
+}
+
+.task-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: var(--border-radius);
+  background: transparent;
+  box-shadow: 0 0 20px rgba(255, 106, 0, 0.3), 0 0 40px rgba(255, 106, 0, 0.1);
+  opacity: 0;
+  animation: glow 4s infinite;
+  pointer-events: none;
+}
+
+.task-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 51, 160, 0.2);
+  border-top-color: var(--telkom-orange);
+}
+
+@keyframes glow {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.task-header {
+  padding: 20px;
+  background: linear-gradient(to right, var(--telkom-blue), var(--telkom-blue-light));
+  color: white;
+  display: flex;
+  align-items: center;
+}
+
+.task-header i {
+  font-size: 1.5rem;
+  margin-right: 15px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.task-header h2 {
+  font-size: 1.4rem;
+}
+
+.task-content {
+  padding: 25px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--telkom-dark);
+  font-size: 0.95rem;
+}
+
+input[type="number"],
+input[type="text"] {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus {
+  border-color: var(--telkom-orange);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.2);
+}
+
+.btn {
+  display: inline-block;
+  background: linear-gradient(to right, var(--telkom-blue), var(--telkom-blue-light));
+  color: white;
+  padding: 14px 24px;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: 0.5s;
+}
+
+.btn:hover::after {
+  left: 100%;
+}
+
+.btn:hover {
+  background: linear-gradient(to right, var(--telkom-dark), var(--telkom-blue));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 51, 160, 0.3);
+}
+
+.btn i {
+  margin-right: 8px;
+}
+
+.result {
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: var(--border-radius);
+  background-color: #f5f8ff;
+  border-left: 5px solid var(--telkom-blue);
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result h3 {
+  color: var(--telkom-blue);
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #eaeaea;
+}
+
+.result h3 i {
+  margin-right: 10px;
+  color: var(--telkom-orange);
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.result-item:last-child {
+  border-bottom: none;
+}
+
+.result-label {
+  font-weight: 600;
+  color: var(--telkom-dark);
+}
+
+.result-value {
+  color: var(--telkom-blue);
+  font-weight: 600;
+}
+
+.konversi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.konversi-item {
+  padding: 15px;
+  background-color: white;
+  border-radius: var(--border-radius);
+  box-shadow: 0 2px 8px rgba(0, 51, 160, 0.08);
+  text-align: center;
+  border: 1px solid #e0e8ff;
+  transition: var(--transition);
+}
+
+.konversi-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 51, 160, 0.1);
+}
+
+.konversi-title {
+  font-size: 0.9rem;
+  color: var(--telkom-blue);
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.konversi-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--telkom-orange);
+}
+
+.konversi-unit {
+  font-size: 0.9rem;
+  color: var(--gray);
+  margin-left: 3px;
+}
+
+.diskon-detail {
+  margin-top: 15px;
+}
+
+.progress-bar {
+  height: 10px;
+  background-color: #e0e0e0;
+  border-radius: 5px;
+  margin: 15px 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--telkom-blue), var(--telkom-orange));
+  border-radius: 5px;
+  width: 0%;
+  transition: width 1s ease;
+}
+
+.nilai-statistik {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-box {
+  padding: 15px;
+  border-radius: var(--border-radius);
+  text-align: center;
+  color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.stat-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: var(--border-radius);
+  background: transparent;
+  box-shadow: inset 0 0 20px rgba(255, 106, 0, 0.3), inset 0 0 40px rgba(255, 106, 0, 0.1);
+  opacity: 0;
+  animation: statGlow 4s infinite;
+  pointer-events: none;
+}
+
+@keyframes statGlow {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.stat-1 { background: linear-gradient(135deg, var(--telkom-blue), var(--telkom-blue-light)); }
+.stat-2 { background: linear-gradient(135deg, var(--telkom-green), #00CC66); }
+.stat-3 { background: linear-gradient(135deg, var(--telkom-orange), #FF8C42); }
+.stat-4 { background: linear-gradient(135deg, #FF3366, #FF6699); }
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.nilai-list {
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: var(--border-radius);
+  margin-top: 15px;
+  border: 1px solid #e0e0e0;
+}
+
+.nilai-item {
+  display: inline-block;
+  padding: 8px 15px;
+  margin: 5px;
+  background-color: white;
+  border-radius: 20px;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: var(--transition);
+}
+
+.nilai-lulus {
+  color: var(--telkom-green);
+  border: 2px solid var(--telkom-green);
+}
+
+.nilai-tidak-lulus {
+  color: #FF3366;
+  border: 2px solid #FF3366;
+}
+
+.telkom-footer {
+  text-align: center;
+  padding: 25px;
+  margin-top: 20px;
+  color: white;
+  font-size: 0.9rem;
+  background: linear-gradient(135deg, var(--telkom-blue) 0%, var(--telkom-dark) 100%);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.telkom-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: var(--border-radius);
+  background: transparent;
+  box-shadow: inset 0 0 20px rgba(255, 106, 0, 0.3), inset 0 0 40px rgba(255, 106, 0, 0.1);
+  opacity: 0;
+  animation: footerGlow 4s infinite;
+  pointer-events: none;
+}
+
+@keyframes footerGlow {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.telkom-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--telkom-orange) 0%, var(--telkom-yellow) 50%, var(--telkom-orange) 100%);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-logo img {
+  height: 40px;
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+.copyright {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  width: 100%;
+}
+
+.telkom-motto {
+  font-style: italic;
+  color: var(--telkom-yellow);
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+  .tasks-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .konversi-grid,
+  .nilai-statistik {
+    grid-template-columns: 1fr;
+  }
+
+  .telkom-logo-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .logo-wrapper {
+    justify-content: center;
+    margin-bottom: 15px;
+  }
+
+  .logo-text {
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .telkom-header, .telkom-footer {
+    padding: 20px 15px;
+  }
+}
+
+/* Animasi loading untuk progress bar */
+@keyframes loading {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.loading-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: loading 1.5s infinite;
+}
+
+/* Modal styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 51, 160, 0.8);
+  backdrop-filter: blur(5px);
+  animation: fadeInModal 0.3s ease;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background-color: white;
+  margin: 15% auto;
+  padding: 30px;
+  border-radius: var(--border-radius);
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.close {
+  color: var(--gray);
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.close:hover,
+.close:focus {
+  color: var(--telkom-orange);
+  text-decoration: none;
+}
+
+.modal-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.modal-icon .fas.fa-check-circle {
+  color: var(--telkom-green);
+  animation: checkmarkBounce 0.6s ease-in-out;
+}
+
+.modal-icon .fas.fa-times-circle {
+  color: #FF0000;
+  animation: crossShake 0.6s ease-in-out;
+}
+
+@keyframes checkmarkBounce {
+  0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+  20% { transform: scale(0.3) rotate(-90deg); opacity: 0.5; }
+  40% { transform: scale(1.1) rotate(0deg); opacity: 1; }
+  60% { transform: scale(0.95); }
+  80% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes crossShake {
+  0% { transform: translateX(0) rotate(0deg); }
+  10% { transform: translateX(-10px) rotate(-5deg); }
+  20% { transform: translateX(10px) rotate(5deg); }
+  30% { transform: translateX(-8px) rotate(-3deg); }
+  40% { transform: translateX(8px) rotate(3deg); }
+  50% { transform: translateX(-6px) rotate(-2deg); }
+  60% { transform: translateX(6px) rotate(2deg); }
+  70% { transform: translateX(-4px) rotate(-1deg); }
+  80% { transform: translateX(4px) rotate(1deg); }
+  90% { transform: translateX(-2px) rotate(0deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+.modal-content h2 {
+  color: var(--telkom-blue);
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+}
+
+.modal-content p {
+  color: var(--gray);
+  font-size: 1rem;
+}
